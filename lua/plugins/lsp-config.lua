@@ -56,20 +56,21 @@ return {
         },
       }
 
-      -- opts.servers.rust_analyzer = {
-      --   -- capabilities = capabilities,
-      --   -- on_attach = on_attach,
-      --   settings = {
-      --     ["rust-analyzer"] = {
-      --       cargo = {
-      --         allFeatures = true,
-      --       },
-      --       check = {
-      --         command = "clippy",
-      --       },
-      --     },
-      --   },
-      -- }
+      opts.servers.rust_analyzer = {
+        enabled = false,
+        capabilities = capabilities,
+        on_attach = on_attach,
+        settings = {
+          ["rust-analyzer"] = {
+            cargo = {
+              allFeatures = true,
+            },
+            check = {
+              command = "clippy",
+            },
+          },
+        },
+      }
       --
       opts.servers.racket_langserver = {}
 
@@ -215,6 +216,14 @@ return {
     "mason-org/mason-lspconfig.nvim",
     opts = {
       automatic_installation = true,
+      -- Debug adapters / Java debug bundles: installed by mason itself because
+      -- they are not LSP servers (`automatic_installation` only covers those).
+      ensure_installed = {
+        "delve",
+        "codelldb",
+        "java-debug-adapter",
+        "java-test",
+      },
       handlers = {
         jdtls = function() end,
       },
