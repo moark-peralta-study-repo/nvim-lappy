@@ -1,14 +1,24 @@
 return {
-  "terryma/vim-multiple-cursors",
-  init = function()
-    vim.g.multi_cursor_use_default_mapping = 0
-    vim.g.multi_cursor_parse_keymaps = 0
-
-    vim.g.multi_cursor_start_word_key = "mp" -- start on word under cursor
-    vim.g.multi_cursor_select_all_word_key = "<A-S-n>" -- select all occurrences of word
-    vim.g.multi_cursor_next_key = "<A-n>" -- add next occurrence
-    vim.g.multi_cursor_prev_key = "<A-p>" -- add previous occurrence
-    vim.g.multi_cursor_skip_key = "<A-x>" -- skip occurrence
-    vim.g.multi_cursor_quit_key = "<Esc>" -- quit multi-cursor mode
-  end,
+  {
+    "mg979/vim-visual-multi",
+    branch = "master",
+    init = function()
+      -- Same keybinds as the old plugin.
+      vim.g.VM_maps = {
+        -- normal mode: start at the word under the cursor
+        ["Find Under"] = "mp",
+        -- visual mode: spawn cursors from the whole selection rather than the word
+        ["Find Subword Under"] = "mp",
+        -- select all occurrences of the word / of the visual selection
+        ["Select All"] = "<A-S-n>",
+        ["Visual All"] = "<A-S-n>",
+        -- cycle occurrences / skip current
+        ["Find Next"] = "<A-n>",
+        ["Find Prev"] = "<A-p>",
+        ["Skip Region"] = "<A-x>",
+        -- old plugin's quit key
+        ["Exit"] = "<Esc>",
+      }
+    end,
+  },
 }
