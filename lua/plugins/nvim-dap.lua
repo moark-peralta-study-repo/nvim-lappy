@@ -6,6 +6,15 @@ return {
       local keymap = vim.keymap
       local opts = { noremap = true, silent = true }
 
+      -- Language adapters: `dap` must exist before they touch it, so this
+      -- runs here instead of at startup. Each one registers a `<leader>dl`
+      -- launch/diagnostics key for its own filetype.
+      -- (js/ts is intentionally left out for now, see lua/config/dap_lang.lua)
+      local lang = require("config.dap_lang")
+      lang.go()
+      lang.rust()
+      lang.java()
+
       -- Start / Continue
       keymap.set("n", "<F5>", dap.continue, { desc = "Debug Continue" })
 
@@ -24,7 +33,13 @@ return {
       keymap.set("n", "<leader>dr", dap.repl.toggle, { desc = "Toggle REPL" })
       keymap.set("n", "<leader>dl", dap.run_last, { desc = "Run Last Debug" })
       keymap.set("n", "<leader>dt", dap.terminate, { desc = "Terminate Debug" })
+      keymap.set("n", "<leader>dC", dap.disconnect, { desc = "Disconnect Debug" })
     end,
+    dependencies = {
+      "nvim-dap-go",
+      -- mason actually installs delve
+      { "mason-org/mason.nvim", opts = { ensure_installed = { "delve" } } },
+    },
   },
 
   {
@@ -32,6 +47,20 @@ return {
     lazy = false,
     opts = {},
     config = function()
+      local dap_view = require("dap-view")
+
+      dap_view.setup({
+        -- keep the window focused on the stopped line instead of the
+        -- plugin's default section
+        winbar = {
+          default_section = "scopes",
+          sections = { "scopes", "watches", "breakpoints", "threads", "repl" },
+        },
+        windows = {
+          position = "below",
+          size = 0.3,
+        },
+      })
       local keymap = vim.keymap
       local opts = { noremap = true, silent = true }
 
